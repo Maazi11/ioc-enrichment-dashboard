@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ioc-enrichment-dashboard"
+version = "0.1.0"
+description = "IOC extraction, threat-intel enrichment (offline feeds + optional AbuseIPDB, VirusTotal, URLhaus), risk classification and a Flask investigation dashboard."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Maaz Bin Iftikhar" }]
+requires-python = ">=3.10"
+dependencies = ["Flask>=3.0", "Jinja2>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+iocdash = "iocdash.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+iocdash = ["templates/*.j2"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
