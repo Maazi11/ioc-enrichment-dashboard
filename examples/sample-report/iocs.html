@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IOC Enrichment Dashboard – INC-2026-014</title>
+<style>
+:root{--bg:#0f1720;--panel:#16212d;--line:#253445;--text:#e6edf3;--muted:#8b9bb0;--mal:#d62828;--sus:#f77f00;--unk:#6c7a89;--ben:#2a9d8f;--acc:#6cb6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 24px 64px}h1{margin:0;font-size:24px}.muted{color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:18px}
+textarea{width:100%;min-height:150px;background:#0b1118;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:10px;font-family:Consolas,monospace;font-size:12.5px}
+input[type=text],select{background:#0b1118;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+button,.btn{background:var(--acc);color:#06121f;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.tile .v{font-size:26px;font-weight:600}.tile .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tile.malicious .v{color:var(--mal)}.tile.suspicious .v{color:var(--sus)}.tile.unknown .v{color:var(--unk)}.tile.benign .v{color:var(--ben)}
+.tile.active{outline:2px solid var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.badge{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:700;text-transform:uppercase}
+.b-malicious{background:var(--mal);color:#fff}.b-suspicious{background:var(--sus);color:#111}.b-unknown{background:var(--unk);color:#fff}.b-benign{background:var(--ben);color:#fff}
+code{background:#0b1118;padding:1px 5px;border-radius:4px;word-break:break-all}
+details summary{cursor:pointer;color:var(--acc)}ul.ev{margin:6px 0 0 16px;padding:0;color:var(--muted)}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:12px}.bar span{display:block}
+</style></head><body><main>
+<div class="row" style="justify-content:space-between"><div><h1>IOC Enrichment Dashboard</h1>
+<div class="muted">v0.1.0 · 2026-12-07 19:43 UTC · case <b>INC-2026-014</b> · offline feeds</div></div></div>
+
+
+
+
+<div class="tiles">
+  <div class="tile active" data-f="all"><div class="k">Indicators</div><div class="v">17</div></div>
+  <div class="tile malicious" data-f="malicious"><div class="k">malicious</div><div class="v">10</div></div><div class="tile suspicious" data-f="suspicious"><div class="k">suspicious</div><div class="v">1</div></div><div class="tile unknown" data-f="unknown"><div class="k">unknown</div><div class="v">1</div></div><div class="tile benign" data-f="benign"><div class="k">benign</div><div class="v">5</div></div>
+</div>
+<div class="bar"><span style="flex:10;background:#d62828"></span><span style="flex:1;background:#f77f00"></span><span style="flex:1;background:#6c7a89"></span><span style="flex:5;background:#2a9d8f"></span></div>
+<div class="panel">
+  <div class="row"><input type="text" id="q" placeholder="Search indicators…" style="flex:1">
+  <select id="t"><option value="">All types</option><option>md5</option><option>url</option><option>email</option><option>sha256</option><option>ipv4</option><option>domain</option></select>
+  <span class="muted">ATT&amp;CK: T1071.001, T1105, T1110, T1204.002, T1566.002 · sources: allowlist, heuristics, local-feeds</span></div>
+  <table id="tbl"><thead><tr><th>Verdict</th><th>Score</th><th>Type</th><th>Indicator (defanged)</th><th>Why</th><th>ATT&amp;CK</th></tr></thead><tbody>
+  <tr data-v="malicious" data-t="md5">
+    <td><span class="badge b-malicious">malicious</span></td><td>100</td><td>md5</td><td><code>44d88612fea8a8f36de82e1278abb02f</code></td>
+    <td>local-feeds: Listed in eicar.org (test signature) as payload / EICAR-test-file</td>
+    <td>T1204.002</td></tr>
+  <tr data-v="malicious" data-t="url">
+    <td><span class="badge b-malicious">malicious</span></td><td>95</td><td>url</td><td><code>hxxp://198[.]51[.]100[.]200/gate[.]php</code></td>
+    <td>local-feeds: Listed in sample-urlhaus-style as botnet_cc / QakBot-sim<details><summary>2 sources</summary><ul class="ev"><li><b>local-feeds</b>: malicious (95) – Listed in sample-urlhaus-style as botnet_cc / QakBot-sim</li><li><b>heuristics</b>: unknown (5) – plain HTTP</li></ul></details></td>
+    <td>T1071.001</td></tr>
+  <tr data-v="malicious" data-t="url">
+    <td><span class="badge b-malicious">malicious</span></td><td>90</td><td>url</td><td><code>hxxp://contoso[.]com[.]account-verify[.]xyz/login?user=a[.]weber</code></td>
+    <td>local-feeds: Listed in sample-phish-feed as phishing (via host contoso.com.account-verify.xyz)<details><summary>2 sources</summary><ul class="ev"><li><b>local-feeds</b>: malicious (90) – Listed in sample-phish-feed as phishing (via host contoso.com.account-verify.xyz)</li><li><b>heuristics</b>: suspicious (30) – frequently abused TLD; plain HTTP</li></ul></details></td>
+    <td>T1566.002</td></tr>
+  <tr data-v="malicious" data-t="email">
+    <td><span class="badge b-malicious">malicious</span></td><td>90</td><td>email</td><td><code>it-support[@]c0ntoso[.]com</code></td>
+    <td>local-feeds: Listed in sample-phish-feed as phishing (via host c0ntoso.com)</td>
+    <td>T1566.002</td></tr>
+  <tr data-v="malicious" data-t="sha256">
+    <td><span class="badge b-malicious">malicious</span></td><td>90</td><td>sha256</td><td><code>8e4d922bf0464c4793f52dfff7bb4dedde595c4652dba1731736ff472708345d</code></td>
+    <td>local-feeds: Listed in sample-malware-bazaar-style as payload / Invoice-dropper-sim</td>
+    <td>T1204.002</td></tr>
+  <tr data-v="malicious" data-t="ipv4">
+    <td><span class="badge b-malicious">malicious</span></td><td>85</td><td>ipv4</td><td><code>203[.]0[.]113[.]99</code></td>
+    <td>local-feeds: Listed in sample-honeypot as bruteforce<details><summary>2 sources</summary><ul class="ev"><li><b>local-feeds</b>: malicious (85) – Listed in sample-honeypot as bruteforce</li><li><b>heuristics</b>: unknown (0) – RFC 5737 documentation range (TEST-NET-3); used for examples</li></ul></details></td>
+    <td>T1110</td></tr>
+  <tr data-v="malicious" data-t="domain">
+    <td><span class="badge b-malicious">malicious</span></td><td>85</td><td>domain</td><td><code>update-check[.]northwind-cdn[.]example</code></td>
+    <td>local-feeds: Listed in sample-c2-tracker as c2 / AsyncRAT-sim</td>
+    <td>T1071.001</td></tr>
+  <tr data-v="malicious" data-t="ipv4">
+    <td><span class="badge b-malicious">malicious</span></td><td>80</td><td>ipv4</td><td><code>203[.]0[.]113[.]66</code></td>
+    <td>local-feeds: Listed in sample-phish-infra as phishing<details><summary>2 sources</summary><ul class="ev"><li><b>local-feeds</b>: malicious (80) – Listed in sample-phish-infra as phishing</li><li><b>heuristics</b>: unknown (0) – RFC 5737 documentation range (TEST-NET-3); used for examples</li></ul></details></td>
+    <td>T1566.002</td></tr>
+  <tr data-v="malicious" data-t="ipv4">
+    <td><span class="badge b-malicious">malicious</span></td><td>75</td><td>ipv4</td><td><code>192[.]0[.]2[.]77</code></td>
+    <td>local-feeds: Listed in sample-honeypot as bruteforce<details><summary>2 sources</summary><ul class="ev"><li><b>local-feeds</b>: malicious (75) – Listed in sample-honeypot as bruteforce</li><li><b>heuristics</b>: unknown (0) – RFC 5737 documentation range (TEST-NET-1); used for examples</li></ul></details></td>
+    <td>T1110</td></tr>
+  <tr data-v="malicious" data-t="domain">
+    <td><span class="badge b-malicious">malicious</span></td><td>70</td><td>domain</td><td><code>fabrikam-invoices[.]top</code></td>
+    <td>2 independent sources flag it<details><summary>2 sources</summary><ul class="ev"><li><b>local-feeds</b>: suspicious (60) – Listed in sample-phish-feed as malware_download</li><li><b>heuristics</b>: suspicious (25) – frequently abused TLD</li></ul></details></td>
+    <td>T1105, T1204.002</td></tr>
+  <tr data-v="suspicious" data-t="domain">
+    <td><span class="badge b-suspicious">suspicious</span></td><td>60</td><td>domain</td><td><code>xk7qz9vbl2mfp4[.]top</code></td>
+    <td>heuristics: frequently abused TLD; random-looking name (entropy 3.81), possible DGA</td>
+    <td></td></tr>
+  <tr data-v="unknown" data-t="email">
+    <td><span class="badge b-unknown">unknown</span></td><td>0</td><td>email</td><td><code>helpdesk-reset[@]mail-collector[.]example</code></td>
+    <td>no source has information</td>
+    <td></td></tr>
+  <tr data-v="benign" data-t="ipv4">
+    <td><span class="badge b-benign">benign</span></td><td>0</td><td>ipv4</td><td><code>10[.]0[.]0[.]25</code></td>
+    <td>allow-listed<details><summary>2 sources</summary><ul class="ev"><li><b>allowlist</b>: benign (0) – In allow-listed network</li><li><b>heuristics</b>: benign (0) – Private / internal address (RFC 1918 or loopback)</li></ul></details></td>
+    <td></td></tr>
+  <tr data-v="benign" data-t="ipv4">
+    <td><span class="badge b-benign">benign</span></td><td>0</td><td>ipv4</td><td><code>10[.]0[.]1[.]31</code></td>
+    <td>allow-listed<details><summary>2 sources</summary><ul class="ev"><li><b>allowlist</b>: benign (0) – In allow-listed network</li><li><b>heuristics</b>: benign (0) – Private / internal address (RFC 1918 or loopback)</li></ul></details></td>
+    <td></td></tr>
+  <tr data-v="benign" data-t="domain">
+    <td><span class="badge b-benign">benign</span></td><td>0</td><td>domain</td><td><code>portal[.]contoso[.]com</code></td>
+    <td>allow-listed</td>
+    <td></td></tr>
+  <tr data-v="benign" data-t="domain">
+    <td><span class="badge b-benign">benign</span></td><td>0</td><td>domain</td><td><code>cdn[.]contoso[.]com</code></td>
+    <td>allow-listed</td>
+    <td></td></tr>
+  <tr data-v="benign" data-t="md5">
+    <td><span class="badge b-benign">benign</span></td><td>0</td><td>md5</td><td><code>d41d8cd98f00b204e9800998ecf8427e</code></td>
+    <td>heuristics: Hash of an empty file</td>
+    <td></td></tr>
+  
+  </tbody></table>
+</div>
+
+<p class="muted">Indicators are shown defanged. Nothing is visited or resolved; online look-ups only send the indicator to the chosen API.</p>
+</main>
+<script>
+(function(){
+  var tiles=document.querySelectorAll('.tile'),q=document.getElementById('q'),t=document.getElementById('t'),vf='all';
+  function apply(){var s=(q&&q.value||'').toLowerCase(),ty=t?t.value:'';
+    document.querySelectorAll('#tbl tbody tr[data-v]').forEach(function(r){
+      var ok=(vf==='all'||r.dataset.v===vf)&&(!ty||r.dataset.t===ty)&&(!s||r.textContent.toLowerCase().indexOf(s)>-1);
+      r.style.display=ok?'':'none';});}
+  tiles.forEach(function(el){el.addEventListener('click',function(){vf=el.dataset.f;tiles.forEach(function(x){x.classList.remove('active')});el.classList.add('active');apply();});});
+  if(q)q.addEventListener('input',apply); if(t)t.addEventListener('change',apply);
+})();
+</script>
+</body></html>

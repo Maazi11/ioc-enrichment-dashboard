@@ -1,0 +1,18 @@
+indicator_defanged,type,verdict,score,reason,mitre,sources
+44d88612fea8a8f36de82e1278abb02f,md5,malicious,100,local-feeds: Listed in eicar.org (test signature) as payload / EICAR-test-file,T1204.002,local-feeds
+hxxp://198[.]51[.]100[.]200/gate[.]php,url,malicious,95,local-feeds: Listed in sample-urlhaus-style as botnet_cc / QakBot-sim,T1071.001,local-feeds;heuristics
+hxxp://contoso[.]com[.]account-verify[.]xyz/login?user=a[.]weber,url,malicious,90,local-feeds: Listed in sample-phish-feed as phishing (via host contoso.com.account-verify.xyz),T1566.002,local-feeds;heuristics
+it-support[@]c0ntoso[.]com,email,malicious,90,local-feeds: Listed in sample-phish-feed as phishing (via host c0ntoso.com),T1566.002,local-feeds
+8e4d922bf0464c4793f52dfff7bb4dedde595c4652dba1731736ff472708345d,sha256,malicious,90,local-feeds: Listed in sample-malware-bazaar-style as payload / Invoice-dropper-sim,T1204.002,local-feeds
+203[.]0[.]113[.]99,ipv4,malicious,85,local-feeds: Listed in sample-honeypot as bruteforce,T1110,local-feeds;heuristics
+update-check[.]northwind-cdn[.]example,domain,malicious,85,local-feeds: Listed in sample-c2-tracker as c2 / AsyncRAT-sim,T1071.001,local-feeds
+203[.]0[.]113[.]66,ipv4,malicious,80,local-feeds: Listed in sample-phish-infra as phishing,T1566.002,local-feeds;heuristics
+192[.]0[.]2[.]77,ipv4,malicious,75,local-feeds: Listed in sample-honeypot as bruteforce,T1110,local-feeds;heuristics
+fabrikam-invoices[.]top,domain,malicious,70,2 independent sources flag it,T1105;T1204.002,local-feeds;heuristics
+xk7qz9vbl2mfp4[.]top,domain,suspicious,60,"heuristics: frequently abused TLD; random-looking name (entropy 3.81), possible DGA",,heuristics
+helpdesk-reset[@]mail-collector[.]example,email,unknown,0,no source has information,,
+10[.]0[.]0[.]25,ipv4,benign,0,allow-listed,,allowlist;heuristics
+10[.]0[.]1[.]31,ipv4,benign,0,allow-listed,,allowlist;heuristics
+portal[.]contoso[.]com,domain,benign,0,allow-listed,,allowlist
+cdn[.]contoso[.]com,domain,benign,0,allow-listed,,allowlist
+d41d8cd98f00b204e9800998ecf8427e,md5,benign,0,heuristics: Hash of an empty file,,heuristics

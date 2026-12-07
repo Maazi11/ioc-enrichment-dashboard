@@ -1,0 +1,530 @@
+{
+  "case": "INC-2026-014",
+  "generated": "2026-12-07 19:43 UTC",
+  "tool_version": "0.1.0",
+  "summary": {
+    "total": 17,
+    "by_verdict": {
+      "malicious": 10,
+      "suspicious": 1,
+      "unknown": 1,
+      "benign": 5
+    },
+    "by_type": {
+      "md5": 2,
+      "url": 2,
+      "email": 2,
+      "sha256": 1,
+      "ipv4": 5,
+      "domain": 5
+    },
+    "mitre": [
+      "T1071.001",
+      "T1105",
+      "T1110",
+      "T1204.002",
+      "T1566.002"
+    ],
+    "sources": [
+      "allowlist",
+      "heuristics",
+      "local-feeds"
+    ]
+  },
+  "indicators": [
+    {
+      "indicator": "44d88612fea8a8f36de82e1278abb02f",
+      "defanged": "44d88612fea8a8f36de82e1278abb02f",
+      "type": "md5",
+      "verdict": "malicious",
+      "score": 100,
+      "reason": "local-feeds: Listed in eicar.org (test signature) as payload / EICAR-test-file",
+      "mitre": [
+        "T1204.002"
+      ],
+      "evidence": [
+        {
+          "source": "local-feeds",
+          "verdict": "malicious",
+          "score": 100,
+          "summary": "Listed in eicar.org (test signature) as payload / EICAR-test-file",
+          "details": {
+            "feed": "sample-hashes.csv",
+            "first_seen": "2006-01-01",
+            "threat": "payload"
+          },
+          "mitre": [
+            "T1204.002"
+          ],
+          "link": null
+        }
+      ]
+    },
+    {
+      "indicator": "http://198.51.100.200/gate.php",
+      "defanged": "hxxp://198[.]51[.]100[.]200/gate[.]php",
+      "type": "url",
+      "verdict": "malicious",
+      "score": 95,
+      "reason": "local-feeds: Listed in sample-urlhaus-style as botnet_cc / QakBot-sim",
+      "mitre": [
+        "T1071.001"
+      ],
+      "evidence": [
+        {
+          "source": "local-feeds",
+          "verdict": "malicious",
+          "score": 95,
+          "summary": "Listed in sample-urlhaus-style as botnet_cc / QakBot-sim",
+          "details": {
+            "feed": "sample-domains-urls.csv",
+            "first_seen": "2026-11-20",
+            "threat": "botnet_cc"
+          },
+          "mitre": [
+            "T1071.001"
+          ],
+          "link": null
+        },
+        {
+          "source": "heuristics",
+          "verdict": "unknown",
+          "score": 5,
+          "summary": "plain HTTP",
+          "details": {},
+          "mitre": [],
+          "link": null
+        }
+      ]
+    },
+    {
+      "indicator": "http://contoso.com.account-verify.xyz/login?user=a.weber",
+      "defanged": "hxxp://contoso[.]com[.]account-verify[.]xyz/login?user=a[.]weber",
+      "type": "url",
+      "verdict": "malicious",
+      "score": 90,
+      "reason": "local-feeds: Listed in sample-phish-feed as phishing (via host contoso.com.account-verify.xyz)",
+      "mitre": [
+        "T1566.002"
+      ],
+      "evidence": [
+        {
+          "source": "local-feeds",
+          "verdict": "malicious",
+          "score": 90,
+          "summary": "Listed in sample-phish-feed as phishing (via host contoso.com.account-verify.xyz)",
+          "details": {
+            "feed": "sample-domains-urls.csv",
+            "first_seen": "2026-11-29",
+            "threat": "phishing"
+          },
+          "mitre": [
+            "T1566.002"
+          ],
+          "link": null
+        },
+        {
+          "source": "heuristics",
+          "verdict": "suspicious",
+          "score": 30,
+          "summary": "frequently abused TLD; plain HTTP",
+          "details": {},
+          "mitre": [],
+          "link": null
+        }
+      ]
+    },
+    {
+      "indicator": "it-support@c0ntoso.com",
+      "defanged": "it-support[@]c0ntoso[.]com",
+      "type": "email",
+      "verdict": "malicious",
+      "score": 90,
+      "reason": "local-feeds: Listed in sample-phish-feed as phishing (via host c0ntoso.com)",
+      "mitre": [
+        "T1566.002"
+      ],
+      "evidence": [
+        {
+          "source": "local-feeds",
+          "verdict": "malicious",
+          "score": 90,
+          "summary": "Listed in sample-phish-feed as phishing (via host c0ntoso.com)",
+          "details": {
+            "feed": "sample-domains-urls.csv",
+            "first_seen": "2026-11-29",
+            "threat": "phishing"
+          },
+          "mitre": [
+            "T1566.002"
+          ],
+          "link": null
+        }
+      ]
+    },
+    {
+      "indicator": "8e4d922bf0464c4793f52dfff7bb4dedde595c4652dba1731736ff472708345d",
+      "defanged": "8e4d922bf0464c4793f52dfff7bb4dedde595c4652dba1731736ff472708345d",
+      "type": "sha256",
+      "verdict": "malicious",
+      "score": 90,
+      "reason": "local-feeds: Listed in sample-malware-bazaar-style as payload / Invoice-dropper-sim",
+      "mitre": [
+        "T1204.002"
+      ],
+      "evidence": [
+        {
+          "source": "local-feeds",
+          "verdict": "malicious",
+          "score": 90,
+          "summary": "Listed in sample-malware-bazaar-style as payload / Invoice-dropper-sim",
+          "details": {
+            "feed": "sample-hashes.csv",
+            "first_seen": "2026-11-30",
+            "threat": "payload"
+          },
+          "mitre": [
+            "T1204.002"
+          ],
+          "link": null
+        }
+      ]
+    },
+    {
+      "indicator": "203.0.113.99",
+      "defanged": "203[.]0[.]113[.]99",
+      "type": "ipv4",
+      "verdict": "malicious",
+      "score": 85,
+      "reason": "local-feeds: Listed in sample-honeypot as bruteforce",
+      "mitre": [
+        "T1110"
+      ],
+      "evidence": [
+        {
+          "source": "local-feeds",
+          "verdict": "malicious",
+          "score": 85,
+          "summary": "Listed in sample-honeypot as bruteforce",
+          "details": {
+            "feed": "sample-c2-ips.csv",
+            "first_seen": "2026-11-30",
+            "threat": "bruteforce"
+          },
+          "mitre": [
+            "T1110"
+          ],
+          "link": null
+        },
+        {
+          "source": "heuristics",
+          "verdict": "unknown",
+          "score": 0,
+          "summary": "RFC 5737 documentation range (TEST-NET-3); used for examples",
+          "details": {
+            "scope": "documentation"
+          },
+          "mitre": [],
+          "link": null
+        }
+      ]
+    },
+    {
+      "indicator": "update-check.northwind-cdn.example",
+      "defanged": "update-check[.]northwind-cdn[.]example",
+      "type": "domain",
+      "verdict": "malicious",
+      "score": 85,
+      "reason": "local-feeds: Listed in sample-c2-tracker as c2 / AsyncRAT-sim",
+      "mitre": [
+        "T1071.001"
+      ],
+      "evidence": [
+        {
+          "source": "local-feeds",
+          "verdict": "malicious",
+          "score": 85,
+          "summary": "Listed in sample-c2-tracker as c2 / AsyncRAT-sim",
+          "details": {
+            "feed": "sample-domains-urls.csv",
+            "first_seen": "2026-12-01",
+            "threat": "c2"
+          },
+          "mitre": [
+            "T1071.001"
+          ],
+          "link": null
+        }
+      ]
+    },
+    {
+      "indicator": "203.0.113.66",
+      "defanged": "203[.]0[.]113[.]66",
+      "type": "ipv4",
+      "verdict": "malicious",
+      "score": 80,
+      "reason": "local-feeds: Listed in sample-phish-infra as phishing",
+      "mitre": [
+        "T1566.002"
+      ],
+      "evidence": [
+        {
+          "source": "local-feeds",
+          "verdict": "malicious",
+          "score": 80,
+          "summary": "Listed in sample-phish-infra as phishing",
+          "details": {
+            "feed": "sample-c2-ips.csv",
+            "first_seen": "2026-11-28",
+            "threat": "phishing"
+          },
+          "mitre": [
+            "T1566.002"
+          ],
+          "link": null
+        },
+        {
+          "source": "heuristics",
+          "verdict": "unknown",
+          "score": 0,
+          "summary": "RFC 5737 documentation range (TEST-NET-3); used for examples",
+          "details": {
+            "scope": "documentation"
+          },
+          "mitre": [],
+          "link": null
+        }
+      ]
+    },
+    {
+      "indicator": "192.0.2.77",
+      "defanged": "192[.]0[.]2[.]77",
+      "type": "ipv4",
+      "verdict": "malicious",
+      "score": 75,
+      "reason": "local-feeds: Listed in sample-honeypot as bruteforce",
+      "mitre": [
+        "T1110"
+      ],
+      "evidence": [
+        {
+          "source": "local-feeds",
+          "verdict": "malicious",
+          "score": 75,
+          "summary": "Listed in sample-honeypot as bruteforce",
+          "details": {
+            "feed": "sample-c2-ips.csv",
+            "first_seen": "2026-12-01",
+            "threat": "bruteforce"
+          },
+          "mitre": [
+            "T1110"
+          ],
+          "link": null
+        },
+        {
+          "source": "heuristics",
+          "verdict": "unknown",
+          "score": 0,
+          "summary": "RFC 5737 documentation range (TEST-NET-1); used for examples",
+          "details": {
+            "scope": "documentation"
+          },
+          "mitre": [],
+          "link": null
+        }
+      ]
+    },
+    {
+      "indicator": "fabrikam-invoices.top",
+      "defanged": "fabrikam-invoices[.]top",
+      "type": "domain",
+      "verdict": "malicious",
+      "score": 70,
+      "reason": "2 independent sources flag it",
+      "mitre": [
+        "T1105",
+        "T1204.002"
+      ],
+      "evidence": [
+        {
+          "source": "local-feeds",
+          "verdict": "suspicious",
+          "score": 60,
+          "summary": "Listed in sample-phish-feed as malware_download",
+          "details": {
+            "feed": "sample-domains-urls.csv",
+            "first_seen": "2026-11-30",
+            "threat": "malware_download"
+          },
+          "mitre": [
+            "T1105",
+            "T1204.002"
+          ],
+          "link": null
+        },
+        {
+          "source": "heuristics",
+          "verdict": "suspicious",
+          "score": 25,
+          "summary": "frequently abused TLD",
+          "details": {},
+          "mitre": [],
+          "link": null
+        }
+      ]
+    },
+    {
+      "indicator": "xk7qz9vbl2mfp4.top",
+      "defanged": "xk7qz9vbl2mfp4[.]top",
+      "type": "domain",
+      "verdict": "suspicious",
+      "score": 60,
+      "reason": "heuristics: frequently abused TLD; random-looking name (entropy 3.81), possible DGA",
+      "mitre": [],
+      "evidence": [
+        {
+          "source": "heuristics",
+          "verdict": "suspicious",
+          "score": 60,
+          "summary": "frequently abused TLD; random-looking name (entropy 3.81), possible DGA",
+          "details": {},
+          "mitre": [],
+          "link": null
+        }
+      ]
+    },
+    {
+      "indicator": "helpdesk-reset@mail-collector.example",
+      "defanged": "helpdesk-reset[@]mail-collector[.]example",
+      "type": "email",
+      "verdict": "unknown",
+      "score": 0,
+      "reason": "no source has information",
+      "mitre": [],
+      "evidence": []
+    },
+    {
+      "indicator": "10.0.0.25",
+      "defanged": "10[.]0[.]0[.]25",
+      "type": "ipv4",
+      "verdict": "benign",
+      "score": 0,
+      "reason": "allow-listed",
+      "mitre": [],
+      "evidence": [
+        {
+          "source": "allowlist",
+          "verdict": "benign",
+          "score": 0,
+          "summary": "In allow-listed network",
+          "details": {},
+          "mitre": [],
+          "link": null
+        },
+        {
+          "source": "heuristics",
+          "verdict": "benign",
+          "score": 0,
+          "summary": "Private / internal address (RFC 1918 or loopback)",
+          "details": {
+            "scope": "internal"
+          },
+          "mitre": [],
+          "link": null
+        }
+      ]
+    },
+    {
+      "indicator": "10.0.1.31",
+      "defanged": "10[.]0[.]1[.]31",
+      "type": "ipv4",
+      "verdict": "benign",
+      "score": 0,
+      "reason": "allow-listed",
+      "mitre": [],
+      "evidence": [
+        {
+          "source": "allowlist",
+          "verdict": "benign",
+          "score": 0,
+          "summary": "In allow-listed network",
+          "details": {},
+          "mitre": [],
+          "link": null
+        },
+        {
+          "source": "heuristics",
+          "verdict": "benign",
+          "score": 0,
+          "summary": "Private / internal address (RFC 1918 or loopback)",
+          "details": {
+            "scope": "internal"
+          },
+          "mitre": [],
+          "link": null
+        }
+      ]
+    },
+    {
+      "indicator": "portal.contoso.com",
+      "defanged": "portal[.]contoso[.]com",
+      "type": "domain",
+      "verdict": "benign",
+      "score": 0,
+      "reason": "allow-listed",
+      "mitre": [],
+      "evidence": [
+        {
+          "source": "allowlist",
+          "verdict": "benign",
+          "score": 0,
+          "summary": "Allow-listed domain (portal.contoso.com)",
+          "details": {},
+          "mitre": [],
+          "link": null
+        }
+      ]
+    },
+    {
+      "indicator": "cdn.contoso.com",
+      "defanged": "cdn[.]contoso[.]com",
+      "type": "domain",
+      "verdict": "benign",
+      "score": 0,
+      "reason": "allow-listed",
+      "mitre": [],
+      "evidence": [
+        {
+          "source": "allowlist",
+          "verdict": "benign",
+          "score": 0,
+          "summary": "Allow-listed domain (cdn.contoso.com)",
+          "details": {},
+          "mitre": [],
+          "link": null
+        }
+      ]
+    },
+    {
+      "indicator": "d41d8cd98f00b204e9800998ecf8427e",
+      "defanged": "d41d8cd98f00b204e9800998ecf8427e",
+      "type": "md5",
+      "verdict": "benign",
+      "score": 0,
+      "reason": "heuristics: Hash of an empty file",
+      "mitre": [],
+      "evidence": [
+        {
+          "source": "heuristics",
+          "verdict": "benign",
+          "score": 0,
+          "summary": "Hash of an empty file",
+          "details": {},
+          "mitre": [],
+          "link": null
+        }
+      ]
+    }
+  ]
+}
