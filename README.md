@@ -133,7 +133,5 @@ Flask web development · secure templating · testing with mocks · CI.
 - abuse.ch APIs: https://urlhaus-api.abuse.ch/ · AbuseIPDB API v2: https://docs.abuseipdb.com/ · VirusTotal API v3: https://docs.virustotal.com/
 - Inspired by tools in [awesome-cyber-security](https://github.com/okhosting/awesome-cyber-security) and [awesome-threat-intelligence](https://github.com/hslatman/awesome-threat-intelligence). No code copied.
 
-Parts of this project were developed with AI assistance.
-
 ## License
 MIT
