@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IOC Enrichment Dashboard{% if case %} – {{ case }}{% endif %}</title>
+<style>
+:root{--bg:#0f1720;--panel:#16212d;--line:#253445;--text:#e6edf3;--muted:#8b9bb0;--mal:#d62828;--sus:#f77f00;--unk:#6c7a89;--ben:#2a9d8f;--acc:#6cb6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 24px 64px}h1{margin:0;font-size:24px}.muted{color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:18px}
+textarea{width:100%;min-height:150px;background:#0b1118;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:10px;font-family:Consolas,monospace;font-size:12.5px}
+input[type=text],select{background:#0b1118;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+button,.btn{background:var(--acc);color:#06121f;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.tile .v{font-size:26px;font-weight:600}.tile .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tile.malicious .v{color:var(--mal)}.tile.suspicious .v{color:var(--sus)}.tile.unknown .v{color:var(--unk)}.tile.benign .v{color:var(--ben)}
+.tile.active{outline:2px solid var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.badge{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:700;text-transform:uppercase}
+.b-malicious{background:var(--mal);color:#fff}.b-suspicious{background:var(--sus);color:#111}.b-unknown{background:var(--unk);color:#fff}.b-benign{background:var(--ben);color:#fff}
+code{background:#0b1118;padding:1px 5px;border-radius:4px;word-break:break-all}
+details summary{cursor:pointer;color:var(--acc)}ul.ev{margin:6px 0 0 16px;padding:0;color:var(--muted)}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:12px}.bar span{display:block}
+</style></head><body><main>
+<div class="row" style="justify-content:space-between"><div><h1>IOC Enrichment Dashboard</h1>
+<div class="muted">v{{ version }}{% if generated %} · {{ generated }}{% endif %}{% if case %} · case <b>{{ case }}</b>{% endif %} · offline feeds{% if online_available %} + online sources available{% endif %}</div></div></div>
+
+{% if not static %}
+<form class="panel" method="post" action="/analyze" id="f">
+  <div class="row" style="margin-bottom:10px"><input type="text" name="case" placeholder="Case / ticket ID" value="{{ case }}" style="flex:0 0 260px">
+  <label class="muted"><input type="checkbox" name="online" {% if not online_available %}disabled{% endif %}> query online sources {% if not online_available %}(no API keys set){% endif %}</label></div>
+  <textarea name="text" placeholder="Paste alert text, analyst notes, email headers… defanged IOCs (hxxp, [.]) are fine.">{{ text }}</textarea>
+  <div class="row" style="margin-top:10px"><button type="submit">Extract &amp; enrich</button>
+  {% if results %}<span class="muted">Export:</span>
+    <button class="btn ghost" formaction="/export/csv">CSV</button><button class="btn ghost" formaction="/export/json">JSON</button><button class="btn ghost" formaction="/export/md">Markdown report</button>{% endif %}</div>
+</form>
+{% endif %}
+
+{% if results is not none %}
+<div class="tiles">
+  <div class="tile active" data-f="all"><div class="k">Indicators</div><div class="v">{{ summary.total }}</div></div>
+  {% for v in ['malicious','suspicious','unknown','benign'] %}<div class="tile {{ v }}" data-f="{{ v }}"><div class="k">{{ v }}</div><div class="v">{{ summary.by_verdict[v] }}</div></div>{% endfor %}
+</div>
+{% if summary.total %}<div class="bar">{% for v, c in [('malicious','#d62828'),('suspicious','#f77f00'),('unknown','#6c7a89'),('benign','#2a9d8f')] %}{% if summary.by_verdict[v] %}<span style="flex:{{ summary.by_verdict[v] }};background:{{ c }}"></span>{% endif %}{% endfor %}</div>{% endif %}
+<div class="panel">
+  <div class="row"><input type="text" id="q" placeholder="Search indicators…" style="flex:1">
+  <select id="t"><option value="">All types</option>{% for t in summary.by_type %}<option>{{ t }}</option>{% endfor %}</select>
+  <span class="muted">ATT&amp;CK: {{ summary.mitre|join(', ') or '–' }} · sources: {{ summary.sources|join(', ') or '–' }}</span></div>
+  <table id="tbl"><thead><tr><th>Verdict</th><th>Score</th><th>Type</th><th>Indicator (defanged)</th><th>Why</th><th>ATT&amp;CK</th></tr></thead><tbody>
+  {% for r in results %}<tr data-v="{{ r.verdict }}" data-t="{{ r.type }}">
+    <td><span class="badge b-{{ r.verdict }}">{{ r.verdict }}</span></td><td>{{ r.score }}</td><td>{{ r.type }}</td><td><code>{{ r.defanged }}</code></td>
+    <td>{{ r.reason }}{% if r.evidence|length > 1 %}<details><summary>{{ r.evidence|length }} sources</summary><ul class="ev">{% for e in r.evidence %}<li><b>{{ e.source }}</b>: {{ e.verdict }} ({{ e.score }}) – {{ e.summary }}</li>{% endfor %}</ul></details>{% endif %}</td>
+    <td>{{ r.mitre|join(', ') }}</td></tr>
+  {% else %}<tr><td colspan="6" class="muted">No indicators found.</td></tr>{% endfor %}
+  </tbody></table>
+</div>
+{% endif %}
+<p class="muted">Indicators are shown defanged. Nothing is visited or resolved; online look-ups only send the indicator to the chosen API.</p>
+</main>
+<script>
+(function(){
+  var tiles=document.querySelectorAll('.tile'),q=document.getElementById('q'),t=document.getElementById('t'),vf='all';
+  function apply(){var s=(q&&q.value||'').toLowerCase(),ty=t?t.value:'';
+    document.querySelectorAll('#tbl tbody tr[data-v]').forEach(function(r){
+      var ok=(vf==='all'||r.dataset.v===vf)&&(!ty||r.dataset.t===ty)&&(!s||r.textContent.toLowerCase().indexOf(s)>-1);
+      r.style.display=ok?'':'none';});}
+  tiles.forEach(function(el){el.addEventListener('click',function(){vf=el.dataset.f;tiles.forEach(function(x){x.classList.remove('active')});el.classList.add('active');apply();});});
+  if(q)q.addEventListener('input',apply); if(t)t.addEventListener('change',apply);
+})();
+</script>
+</body></html>
