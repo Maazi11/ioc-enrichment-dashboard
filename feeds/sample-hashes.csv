@@ -1,0 +1,4 @@
+# SYNTHETIC sample feed. The SHA-256 below is the harmless placeholder attachment used in phishing-email-analyzer samples.
+indicator,type,threat,malware,source,first_seen,confidence
+8e4d922bf0464c4793f52dfff7bb4dedde595c4652dba1731736ff472708345d,sha256,payload,Invoice-dropper-sim,sample-malware-bazaar-style,2026-11-30,90
+44d88612fea8a8f36de82e1278abb02f,md5,payload,EICAR-test-file,eicar.org (test signature),2006-01-01,100

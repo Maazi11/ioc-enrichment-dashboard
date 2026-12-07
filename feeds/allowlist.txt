@@ -1,0 +1,5 @@
+# Known-good infrastructure. Domains match themselves and subdomains; networks use CIDR.
+contoso.com
+northwindtraders.com
+microsoft.com
+10.0.0.0/8

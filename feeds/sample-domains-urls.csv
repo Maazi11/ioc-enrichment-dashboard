@@ -1,0 +1,7 @@
+# SYNTHETIC sample feed (format modelled on URLhaus / OpenPhish exports). Fictitious domains; do not visit.
+indicator,type,threat,malware,source,first_seen,confidence
+c0ntoso.com,domain,phishing,,sample-phish-feed,2026-11-29,90
+contoso.com.account-verify.xyz,domain,phishing,,sample-phish-feed,2026-11-29,90
+fabrikam-invoices.top,domain,malware_download,,sample-phish-feed,2026-11-30,60
+update-check.northwind-cdn.example,domain,c2,AsyncRAT-sim,sample-c2-tracker,2026-12-01,85
+http://198.51.100.200/gate.php,url,botnet_cc,QakBot-sim,sample-urlhaus-style,2026-11-20,95
