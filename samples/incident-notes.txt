@@ -1,0 +1,16 @@
+INC-2026-014 – analyst notes (synthetic)
+
+08:52 User a.weber reported phishing "Urgent: your Contoso password expires today".
+Sender it-support@c0ntoso[.]com, Reply-To helpdesk-reset@mail-collector[.]example.
+Link in mail: hxxp://contoso[.]com[.]account-verify[.]xyz/login?user=a.weber  (shown as portal.contoso.com)
+First external hop 203.0.113[.]66. Internal relay 10.0.0.25 (our MX).
+
+09:30 Proxy logs: WS-FIN-07 (10.0.1.31) connected to update-check.northwind-cdn[.]example and to
+hxxp://198.51.100[.]200/gate.php every 60 s since 09:12 – looks like beaconing.
+
+09:41 EDR quarantined Invoice_7781.pdf.exe on WS-ACC-02
+SHA256 8e4d922bf0464c4793f52dfff7bb4dedde595c4652dba1731736ff472708345d
+Also seen: xk7qz9vbl2mfp4.top (no hits yet), fabrikam-invoices[.]top, cdn.contoso.com (ours).
+Firewall: SSH brute force from 192.0.2.77 and RDP from 203.0.113.99 last night (see auth-log-attack-detector case).
+Test file hash for AV check: 44d88612fea8a8f36de82e1278abb02f
+Empty file hash seen in temp dir: d41d8cd98f00b204e9800998ecf8427e
