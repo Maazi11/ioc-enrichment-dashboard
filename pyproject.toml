@@ -14,6 +14,7 @@ dependencies = ["Flask>=3.0", "Jinja2>=3.1"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7.4"]
+server = ["waitress>=3.0"]
 
 [project.scripts]
 iocdash = "iocdash.cli:main"

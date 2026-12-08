@@ -26,13 +26,17 @@ def main(argv: list[str] | None = None) -> int:
     en.add_argument("--out", default="reports")
     en.add_argument("--feeds", help="directory with CSV feeds and allowlist.txt (default: bundled feeds/)")
     en.add_argument("--online", action="store_true", help="also query AbuseIPDB / VirusTotal / URLhaus if API keys are set")
-    sv = sub.add_parser("serve", help="start the web dashboard on 127.0.0.1")
+    sv = sub.add_parser("serve", help="start the web dashboard (127.0.0.1 by default)")
     sv.add_argument("--port", type=int, default=5000)
+    sv.add_argument("--host", default="127.0.0.1",
+                    help="interface to bind; anything other than loopback exposes the dashboard to your network")
     args = ap.parse_args(argv)
 
     if args.cmd == "serve":
         from .web import serve
-        serve(port=args.port)
+        if args.host not in ("127.0.0.1", "localhost", "::1"):
+            print(f"warning: binding to {args.host}; the dashboard has no authentication", file=sys.stderr)
+        serve(host=args.host, port=args.port)
         return 0
 
     try:

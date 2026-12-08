@@ -206,3 +206,34 @@ def test_web_exports(client):
 def test_web_escapes_user_input(client):
     html = client.post("/analyze", data={"text": "<script>alert(1)</script> evil.xyz", "case": "<b>x</b>"}).get_data(as_text=True)
     assert "<script>alert(1)" not in html and "&lt;script&gt;" in html and "<b>x</b>" not in html
+
+
+def test_healthz(client):
+    r = client.get("/healthz")
+    assert r.status_code == 200
+    body = r.get_json()
+    assert body["status"] == "ok" and body["version"]
+
+
+def test_cli_serve_defaults_to_loopback(monkeypatch, capsys):
+    import iocdash.web as web
+    from iocdash.cli import main
+    seen = {}
+    monkeypatch.setattr(web, "serve", lambda host, port: seen.update(host=host, port=port))
+    assert main(["serve"]) == 0
+    assert seen == {"host": "127.0.0.1", "port": 5000}
+    assert "warning" not in capsys.readouterr().err
+    assert main(["serve", "--host", "0.0.0.0", "--port", "8080"]) == 0
+    assert seen == {"host": "0.0.0.0", "port": 8080}
+    assert "no authentication" in capsys.readouterr().err
+
+
+def test_feed_dir_from_environment(tmp_path, monkeypatch):
+    from iocdash.enrich import Enricher
+    (tmp_path / "allowlist.txt").write_text("", encoding="utf-8")
+    (tmp_path / "custom.csv").write_text(
+        "indicator,type,threat,malware,source,first_seen,confidence\n"
+        "evil-feed-test.example,domain,c2,TestRAT,unit-test,2026-12-08,95\n", encoding="utf-8")
+    monkeypatch.setenv("IOCDASH_FEEDS", str(tmp_path))
+    (r,) = [x for x in Enricher.default().run("seen evil-feed-test[.]example today") if x.indicator.value == "evil-feed-test.example"]
+    assert r.verdict == "malicious"

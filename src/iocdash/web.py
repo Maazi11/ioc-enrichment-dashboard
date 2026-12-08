@@ -1,6 +1,9 @@
 """Flask dashboard. Runs on 127.0.0.1 only by default.
 
     python -m iocdash serve            # http://127.0.0.1:5000
+
+In the container image the app is served by waitress on 0.0.0.0 inside the container;
+docker-compose.yml publishes it on 127.0.0.1 of the host only.
 """
 from __future__ import annotations
 
@@ -27,6 +30,10 @@ def create_app(enricher: Enricher | None = None, online_enricher: Enricher | Non
         case = (form.get("case") or "untitled case").strip()[:80]
         use_online = form.get("online") == "on" and (online_available or online_enricher is not None)
         return text, case, (online if use_online else offline).run(text)
+
+    @app.get("/healthz")
+    def healthz():
+        return {"status": "ok", "version": __version__, "online_sources": online_available}
 
     @app.get("/")
     def index():

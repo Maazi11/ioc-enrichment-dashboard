@@ -1,6 +1,7 @@
 """Combine evidence from all providers into one explainable verdict per indicator."""
 from __future__ import annotations
 
+import os
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -54,7 +55,7 @@ class Enricher:
 
     @classmethod
     def default(cls, feed_dir: str | Path | None = None, online: bool = False, fetch=None) -> "Enricher":
-        feeds = Path(feed_dir) if feed_dir else ROOT / "feeds"
+        feeds = Path(feed_dir or os.environ.get("IOCDASH_FEEDS") or ROOT / "feeds")
         providers: list[Provider] = [AllowlistProvider(feeds / "allowlist.txt"), LocalFeedProvider(feeds), HeuristicProvider()]
         if online:
             providers += [p for p in all_online(fetch) if p.available]

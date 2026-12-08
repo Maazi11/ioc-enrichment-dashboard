@@ -71,6 +71,27 @@ python -m iocdash enrich notes.txt --online
 and never written to reports. Only the indicator itself is sent to each API.
 Don't submit sensitive internal data to third-party services.
 
+### Run it in a container
+```bash
+cp .env.example .env          # optional: add API keys, the file is git-ignored
+docker compose up -d --build  # http://127.0.0.1:5000
+curl http://127.0.0.1:5000/healthz
+```
+How the image is hardened, and why:
+
+| Setting | Why |
+|---|---|
+| `python:3.12-slim`, `waitress` instead of Flask's dev server | small image, production WSGI server |
+| runs as UID 10001, not root | a bug in the app doesn't give root in the container |
+| published on `127.0.0.1:5000` only | the dashboard has no login, so it must not be reachable from the network |
+| `read_only`, `tmpfs /tmp`, `cap_drop: ALL`, `no-new-privileges` | nothing to write, no Linux capabilities, no privilege escalation |
+| no API keys in the image | keys come from `.env` at runtime |
+| `HEALTHCHECK` on `/healthz` | Docker (and CI) can see if the app is up |
+| `IOCDASH_FEEDS` | mount your own feed directory without rebuilding |
+
+CI builds the image on every push, starts it with the same restrictions, checks `/healthz`,
+runs the sample case through the HTTP API (17 indicators expected) and asserts the container user is not root.
+
 ## Results on the sample case
 [`samples/incident-notes.txt`](samples/incident-notes.txt) is a **synthetic**
 incident write-up that reuses indicators from my
@@ -105,10 +126,10 @@ pass `--feeds <folder>`. Free sources you can convert: abuse.ch
 ```bash
 pytest -v
 ```
-31 tests: extraction and false-positive rejection, refanging, each local
+34 tests: extraction and false-positive rejection, refanging, each local
 provider, **online providers against mocked API responses** (no keys or network
 needed), caching and error containment, classification rules, the sample case
-end-to-end, exports, CLI, Flask routes, and HTML-injection escaping.
+end-to-end, exports, CLI (incl. loopback-by-default serving), Flask routes incl. `/healthz`, feed-directory override, and HTML-injection escaping. The CI container job additionally tests the built image.
 
 ## Skills demonstrated
 Threat-intelligence enrichment · IOC handling and defanging · working with security
@@ -128,6 +149,7 @@ Flask web development · secure templating · testing with mocks · CI.
 - [ ] Feed downloader/converter for abuse.ch exports
 - [ ] STIX 2.1 export and MISP import
 - [ ] Case history (SQLite)
+- [x] Container image with hardened compose file and CI smoke test
 
 ## References
 - abuse.ch APIs: https://urlhaus-api.abuse.ch/ · AbuseIPDB API v2: https://docs.abuseipdb.com/ · VirusTotal API v3: https://docs.virustotal.com/
